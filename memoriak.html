@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#1b4f8a">
+    <title>GrAL - Gradu Amaierako Lana</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/main.js"></script>
+</head>
+<body data-page="memoriak">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button class="menu-btn" id="menuBtn" aria-label="Menua ireki edo itxi" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+
+            <a class="brand" href="index.html" onclick="navigatePage(event, 'hasiera')">Gr<span>AL</span></a>
+
+            <div class="header-controls">
+                <button type="button" class="gral-gunea-btn" onclick="openGralGunea(event)">
+                    GrAL gunea
+                </button>
+
+                <button type="button" class="settings-btn" id="settingsBtn" aria-label="Doikuntzak ireki edo itxi" aria-expanded="false" aria-controls="settingsDropdown" onclick="toggleSettings(event)">
+                    &#9881;&#65039;
+                </button>
+
+                <div class="settings-dropdown" id="settingsDropdown" role="region" aria-label="Doikuntza aukerak" onclick="event.stopPropagation()">
+                    <div class="setting-block">
+                        <div class="setting-header">
+                            <label for="fontSizeSlider">Letra-tamaina</label>
+                            <span class="font-size-value" id="fontSizeValue">100%</span>
+                        </div>
+                        <div class="slider-row">
+                            <span class="slider-edge small" aria-hidden="true">A</span>
+                            <input
+                                type="range"
+                                id="fontSizeSlider"
+                                class="font-slider"
+                                min="80"
+                                max="120"
+                                step="5"
+                                value="100"
+                                aria-valuemin="80"
+                                aria-valuemax="120"
+                                aria-valuenow="100"
+                                oninput="setFontScale(this.value)"
+                            >
+                            <span class="slider-edge large" aria-hidden="true">A</span>
+                        </div>
+                        <div class="slider-hints">
+                            <span>Txikiagoa</span>
+                            <span>%100</span>
+                            <span>Handiagoa</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+                        <span id="themeLabel">Ilun-modua</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+    <nav class="menu" id="menu" aria-label="Nabigazio nagusia">
+        <a href="index.html" data-page="hasiera" onclick="navigatePage(event, 'hasiera')">Hasiera</a>
+        <a href="araudia.html" data-page="araudia" onclick="navigatePage(event, 'araudia')">Araudia</a>
+        <a href="deialdiak.html" data-page="deialdiak" onclick="navigatePage(event, 'deialdiak')">Deialdiak</a>
+        <a href="memoriak.html" class="active" data-page="memoriak" onclick="navigatePage(event, 'memoriak')">Memoriak</a>
+        <a href="autoebaluazioa.html" data-page="autoebaluazioa" onclick="navigatePage(event, 'autoebaluazioa')">Autoebaluazioa</a>
+        <a href="aboutus.html" data-page="aboutus" onclick="navigatePage(event, 'aboutus')">About us</a>
+    </nav>
+
+    <main>
+        <!-- MEMORIAK -->
+        <div id="page-memoriak" class="page-view active-page">
+            <h1>Memoriak</h1>
+
+            <div class="grid">
+                <article class="card project">
+                    <img class="project-img" src="src/img/gidabot.svg" alt="Gidari-robota ibilbide batean">
+                    <span class="date">2020/2021</span>
+                    <h3>GidabotApp</h3>
+                    <p class="title">GidaBot nabigazio-sistema erabiliz barruko ingurunetan erabiltzaileak gidatzen dituen aplikazio baten garapena eta integrazioa.</p>
+                    <p class="meta"><strong>Egilea:</strong> Iosu Sánchez Errazkin<br><strong>Zuzendariak:</strong> Ekaitz Jauregi eta Igor Rodriguez</p>
+                    <p class="goal">Donostiako fakultate-eraikineko erabiltzaileek gidari-robota beren kokalekura dei dezaketen Android aplikazioa sortzea, eta robotak nahi duten gelara gidatzea.</p>
+                    <span class="tag">Software Ingeniaritza</span>
+                </article>
+
+                <article class="card project">
+                    <img class="project-img" src="src/img/osalagun.svg" alt="Osasun-informazioko web-sistema">
+                    <span class="date">2021, iraila</span>
+                    <h3>OSALAGUN</h3>
+                    <p class="title">Ezagutza medikoa kudeatu eta kontsultatzeko web-zerbitzuetan oinarritutako sistema.</p>
+                    <p class="meta"><strong>Egilea:</strong> Mikel Echeverria Semperena<br><strong>Zuzendaria:</strong> Juan Manuel Pikatza Atxa</p>
+                    <p class="goal">Osasun-gomendioak eta informazio medikoa edonondik eskuratzeko web sistema baten azpiegitura diseinatzea eta prototipo bat eraikitzea.</p>
+                    <span class="tag">Software Ingeniaritza</span>
+                </article>
+
+                <article class="card project">
+                    <img class="project-img" src="src/img/diabetesa.svg" alt="Mugikorra, odol-tanta eta txipa">
+                    <span class="date">2022-2023</span>
+                    <h3>Diabetesaren kudeaketarako aplikazioaren hobekuntza</h3>
+                    <p class="title">Diabetesa kudeatzeko kode irekiko aplikazio bati intsulina-dosia indartze-ikaskuntzaren bidez automatikoki kalkulatzen duen funtzionalitate berri bat gehitzea.</p>
+                    <p class="meta"><strong>Egilea:</strong> Unai Hurtado Pelaez<br><strong>Zuzendariak:</strong> Iñigo Mendialdua eta Iñigo Perona</p>
+                    <p class="goal">xDrip aplikazioari adimen artifiziala gehitzea, gaixo bakoitzak behar duen intsulina-kopurua odoleko azukre-mailaren arabera automatikoki kalkulatzeko.</p>
+                    <span class="tag">Software Ingeniaritza</span>
+                </article>
+
+                <article class="card project">
+                    <img class="project-img" src="src/img/earler.svg" alt="Nabigatzaile-leihoa eta lupa">
+                    <span class="date">2023ko ekainaren 18a</span>
+                    <h3>Earler</h3>
+                    <p class="title">Web irisgarritasuna probatzeko nabigatzaile-luzapena.</p>
+                    <p class="meta"><strong>Egilea:</strong> Julen Larrañaga Aguirrezabala<br><strong>Zuzendaria:</strong> Juan Miguel López Gil</p>
+                    <p class="goal">Webguneak guztiontzat irisgarriak diren ebaluatzen laguntzen duen Google Chrome tresna sortzea. Lehendik dauden aukera onenak batzen ditu eta funtzionalitate berriak eskaintzen ditu.</p>
+                    <span class="tag">Software Ingeniaritza</span>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="first">Ingeniaritza informatikoko gradua, 3. Urtea - PKE, &copy; 2026</p>
+        <p>Hodei Salegi Aranguena · Enara Anitua Goitiandia · Jon Elortegi Mendizabal</p>
+
+        <div class="footer-info">
+            <span class="footer-info-label">Info gehiago:</span>
+            <a class="info-btn" href="https://www.ehu.eus/eu/web/informatika-fakultatea/ikas/ikasketak/gradu-amaierako-proiektua" target="_blank" rel="noopener">
+                EHU - Informatika Fakultateko GrAL
+            </a>
+        </div>
+
+        <div class="social" aria-label="EHUren sare sozialak">
+            <a class="social-btn" href="https://www.instagram.com/ehu.eus/" target="_blank" rel="noopener">Instagram</a>
+            <a class="social-btn" href="https://www.tiktok.com/@ehu.eus" target="_blank" rel="noopener">TikTok</a>
+            <a class="social-btn" href="https://x.com/upvehu" target="_blank" rel="noopener">X</a>
+            <a class="social-btn" href="https://www.facebook.com/ehunibertsitatea/?locale=eu_ES" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-btn" href="https://es.linkedin.com/school/gie-ehu/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="social-btn" href="https://www.youtube.com/@ehunibertsitatea" target="_blank" rel="noopener">YouTube</a>
+        </div>
+    </footer>
+</body>
+</html>

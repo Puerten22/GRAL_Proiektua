@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#1b4f8a">
+    <title>GrAL - Gradu Amaierako Lana</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/main.js"></script>
+</head>
+<body data-page="araudia">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button class="menu-btn" id="menuBtn" aria-label="Menua ireki edo itxi" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+
+            <a class="brand" href="index.html" onclick="navigatePage(event, 'hasiera')">Gr<span>AL</span></a>
+
+            <div class="header-controls">
+                <button type="button" class="gral-gunea-btn" onclick="openGralGunea(event)">
+                    GrAL gunea
+                </button>
+
+                <button type="button" class="settings-btn" id="settingsBtn" aria-label="Doikuntzak ireki edo itxi" aria-expanded="false" aria-controls="settingsDropdown" onclick="toggleSettings(event)">
+                    &#9881;&#65039;
+                </button>
+
+                <div class="settings-dropdown" id="settingsDropdown" role="region" aria-label="Doikuntza aukerak" onclick="event.stopPropagation()">
+                    <div class="setting-block">
+                        <div class="setting-header">
+                            <label for="fontSizeSlider">Letra-tamaina</label>
+                            <span class="font-size-value" id="fontSizeValue">100%</span>
+                        </div>
+                        <div class="slider-row">
+                            <span class="slider-edge small" aria-hidden="true">A</span>
+                            <input
+                                type="range"
+                                id="fontSizeSlider"
+                                class="font-slider"
+                                min="80"
+                                max="120"
+                                step="5"
+                                value="100"
+                                aria-valuemin="80"
+                                aria-valuemax="120"
+                                aria-valuenow="100"
+                                oninput="setFontScale(this.value)"
+                            >
+                            <span class="slider-edge large" aria-hidden="true">A</span>
+                        </div>
+                        <div class="slider-hints">
+                            <span>Txikiagoa</span>
+                            <span>%100</span>
+                            <span>Handiagoa</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+                        <span id="themeLabel">Ilun-modua</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+    <nav class="menu" id="menu" aria-label="Nabigazio nagusia">
+        <a href="index.html" data-page="hasiera" onclick="navigatePage(event, 'hasiera')">Hasiera</a>
+        <a href="araudia.html" class="active" data-page="araudia" onclick="navigatePage(event, 'araudia')">Araudia</a>
+        <a href="deialdiak.html" data-page="deialdiak" onclick="navigatePage(event, 'deialdiak')">Deialdiak</a>
+        <a href="memoriak.html" data-page="memoriak" onclick="navigatePage(event, 'memoriak')">Memoriak</a>
+        <a href="autoebaluazioa.html" data-page="autoebaluazioa" onclick="navigatePage(event, 'autoebaluazioa')">Autoebaluazioa</a>
+        <a href="aboutus.html" data-page="aboutus" onclick="navigatePage(event, 'aboutus')">About us</a>
+    </nav>
+
+    <main>
+        <!-- ARAUDIA -->
+        <div id="page-araudia" class="page-view active-page">
+            <h1>Araudia</h1>
+            <img class="page-banner" src="src/img/araudia.svg" alt="Balantza, liburuak eta araudi-dokumentua">
+
+            <h2>Araudi orokorra</h2>
+            <div class="card">
+                <ul class="rule-list">
+                    <li><strong>Baldintzak:</strong> Ikasle bakoitzak GrAL lana bakarka eta autonomiaz egiten du, irakasle baten laguntzarekin. Lanean matrikulatzeko, 168 kreditu gainditurik izan behar dira: 60 oinarrizkoak, 66 derrigorrezkoak eta 42 aukerakoak.</li>
+                    <li><strong>Matrikula eta deialdiak:</strong> Matrikula ohiko matrikula-epean egiten da, eta ikasturte bakoitzean bi deialdi ofizial egiteko eskubidea ematen du. Baldintzak betetzen dituzten ikasleek gradu amaierako lanerako deialdi extraordinarioa ere eskatu dezakete.</li>
+                    <li><strong>Zuzendaritza:</strong> Zuzendaria ikasleari esleitutako irakasle bat da. Lanak kanpoko erakundeetan ere egin daitezke, lankidetza-hitzarmenen bidez.</li>
+                    <li><strong>Etika:</strong> Lanak gizakiak, datu pertsonalak edo animaliak baditu tartean, Etika Batzordearen jarraibideak bete behar dira.</li>
+                    <li><strong>GJHak:</strong> Lan guztiek gutxienez 200 hitzeko atal bat izan behar dute, Garapen Jasangarrirako Helburuekin eta balio demokratikoekin duen lotura azaltzeko.</li>
+                    <li><strong>Defentsa eta kalifikazioa:</strong> Lana paperean edo formatu digitalean aurkezten da. Defentsa publikoa eta aurrez aurrekoa da, hiru irakasleko epaimahai baten aurrean. Kalifikazioa 0tik 10era bitartekoa da.</li>
+                </ul>
+            </div>
+
+            <h2>Informatika Ingeniaritzako gradua: araudia</h2>
+            <div class="card">
+                <ul class="rule-list">
+                    <li>GrAL lanak 12 kreditu ditu. Defendatzeko, gehienez 3 aukerako irakasgai (18 kreditu) izan daitezke gainditu gabe.</li>
+                    <li>Lanek hiru espezialitateetako batean sartu behar dute: Software Ingeniaritza, Konputazioa edo Konputagailuen Ingeniaritza.</li>
+                    <li>Memoria formatu digitalean aurkezten da, ADDI plataformaren bidez. Fakultateko aretorako poster bertikal bat egitea gomendatzen da.</li>
+                    <li>Defentsa publikoa da. Ikasleak 20 eta 30 minutu artean ditu lana aurkeztu eta frogatzeko.</li>
+                    <li>Lana euskaraz, gaztelaniaz edo ingelesez idatz daiteke. Memoriak eta defentsak hizkuntza bera erabili behar dute.</li>
+                    <li>Epaimahaiak hiru kide ditu: lehendakaria, kidea eta idazkaria (lanaren zuzendaria).</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="first">Ingeniaritza informatikoko gradua, 3. Urtea - PKE, &copy; 2026</p>
+        <p>Hodei Salegi Aranguena · Enara Anitua Goitiandia · Jon Elortegi Mendizabal</p>
+
+        <div class="footer-info">
+            <span class="footer-info-label">Info gehiago:</span>
+            <a class="info-btn" href="https://www.ehu.eus/eu/web/informatika-fakultatea/ikas/ikasketak/gradu-amaierako-proiektua" target="_blank" rel="noopener">
+                EHU - Informatika Fakultateko GrAL
+            </a>
+        </div>
+
+        <div class="social" aria-label="EHUren sare sozialak">
+            <a class="social-btn" href="https://www.instagram.com/ehu.eus/" target="_blank" rel="noopener">Instagram</a>
+            <a class="social-btn" href="https://www.tiktok.com/@ehu.eus" target="_blank" rel="noopener">TikTok</a>
+            <a class="social-btn" href="https://x.com/upvehu" target="_blank" rel="noopener">X</a>
+            <a class="social-btn" href="https://www.facebook.com/ehunibertsitatea/?locale=eu_ES" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-btn" href="https://es.linkedin.com/school/gie-ehu/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="social-btn" href="https://www.youtube.com/@ehunibertsitatea" target="_blank" rel="noopener">YouTube</a>
+        </div>
+    </footer>
+</body>
+</html>

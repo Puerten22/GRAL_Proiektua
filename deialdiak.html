@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#1b4f8a">
+    <title>GrAL - Gradu Amaierako Lana</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/main.js"></script>
+</head>
+<body data-page="deialdiak">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button class="menu-btn" id="menuBtn" aria-label="Menua ireki edo itxi" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+
+            <a class="brand" href="index.html" onclick="navigatePage(event, 'hasiera')">Gr<span>AL</span></a>
+
+            <div class="header-controls">
+                <button type="button" class="gral-gunea-btn" onclick="openGralGunea(event)">
+                    GrAL gunea
+                </button>
+
+                <button type="button" class="settings-btn" id="settingsBtn" aria-label="Doikuntzak ireki edo itxi" aria-expanded="false" aria-controls="settingsDropdown" onclick="toggleSettings(event)">
+                    &#9881;&#65039;
+                </button>
+
+                <div class="settings-dropdown" id="settingsDropdown" role="region" aria-label="Doikuntza aukerak" onclick="event.stopPropagation()">
+                    <div class="setting-block">
+                        <div class="setting-header">
+                            <label for="fontSizeSlider">Letra-tamaina</label>
+                            <span class="font-size-value" id="fontSizeValue">100%</span>
+                        </div>
+                        <div class="slider-row">
+                            <span class="slider-edge small" aria-hidden="true">A</span>
+                            <input
+                                type="range"
+                                id="fontSizeSlider"
+                                class="font-slider"
+                                min="80"
+                                max="120"
+                                step="5"
+                                value="100"
+                                aria-valuemin="80"
+                                aria-valuemax="120"
+                                aria-valuenow="100"
+                                oninput="setFontScale(this.value)"
+                            >
+                            <span class="slider-edge large" aria-hidden="true">A</span>
+                        </div>
+                        <div class="slider-hints">
+                            <span>Txikiagoa</span>
+                            <span>%100</span>
+                            <span>Handiagoa</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+                        <span id="themeLabel">Ilun-modua</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+    <nav class="menu" id="menu" aria-label="Nabigazio nagusia">
+        <a href="index.html" data-page="hasiera" onclick="navigatePage(event, 'hasiera')">Hasiera</a>
+        <a href="araudia.html" data-page="araudia" onclick="navigatePage(event, 'araudia')">Araudia</a>
+        <a href="deialdiak.html" class="active" data-page="deialdiak" onclick="navigatePage(event, 'deialdiak')">Deialdiak</a>
+        <a href="memoriak.html" data-page="memoriak" onclick="navigatePage(event, 'memoriak')">Memoriak</a>
+        <a href="autoebaluazioa.html" data-page="autoebaluazioa" onclick="navigatePage(event, 'autoebaluazioa')">Autoebaluazioa</a>
+        <a href="aboutus.html" data-page="aboutus" onclick="navigatePage(event, 'aboutus')">About us</a>
+    </nav>
+
+    <main>
+        <!-- DEIALDIAK -->
+        <div id="page-deialdiak" class="page-view active-page">
+            <h1>Deialdiak</h1>
+            <img class="page-banner" src="src/img/deialdiak.svg" alt="Egutegia eta erlojua">
+            <div class="card">
+                <p>Defentsa eta kalifikazioen prozedura-egutegia:</p>
+                <div class="table-responsive mb-2">
+                    <table class="table table-bordered align-middle text-center mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th scope="col" class="text-start">IKASLEA</th>
+                                <th scope="col">LEHENENGO DEIALDIA</th>
+                                <th scope="col">BIGARREN DEIALDIA</th>
+                                <th scope="col">HIRUGARREN DEIALDIA</th>
+                                <th scope="col">LAUGARREN DEIALDIA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start">
+                                    Ikasleak GrALa <a href="https://gestion.ehu.es/gaur" target="_blank" rel="noopener">GAUR</a>en matrikulatu (matrikula atalean) eta defentsa eskaera egin (GrAL atalean)
+                                </td>
+                                <td>2026ko urriaren 19a arte</td>
+                                <td>2027ko otsailaren 1a arte</td>
+                                <td>2027ko ekainaren 7a arte</td>
+                                <td>2027ko irailaren 1a arte</td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">
+                                    Lana <a href="https://addi.ehu.es/" target="_blank" rel="noopener">ADDI</a> plataforma digitalera igo<br>
+                                    Posterra <a href="mailto:dif.gral@ehu.eus">dif.gral@ehu.eus</a> helbidera bidali
+                                </td>
+                                <td>2026ko urriaren 23a arte</td>
+                                <td>2027ko otsailaren 5a arte</td>
+                                <td>2027ko ekainaren 11a arte</td>
+                                <td>2027ko irailaren 6a arte</td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Lanen defentsak</td>
+                                <td>2026ko azaroaren 9tik 13era</td>
+                                <td>2027ko otsailaren 22tik 26ra</td>
+                                <td>2027ko ekainaren 28tik uztailaren 14ra</td>
+                                <td>2027ko irailaren 20tik 29ra</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="fw-bold mb-4">Ikasleak ikasturte bakoitzeko bi deialdi bakarrik erabili ahal izango ditu</p>
+
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered align-middle text-center mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th scope="col" class="text-start">ZUZENDARIA</th>
+                                <th scope="col">LEHENENGO DEIALDIA</th>
+                                <th scope="col">BIGARREN DEIALDIA</th>
+                                <th scope="col">HIRUGARREN DEIALDIA</th>
+                                <th scope="col">LAUGARREN DEIALDIA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start">
+                                    Defentsa-oniritzi txostena bete epaimahaiko xehetasunekin eta GAURera igo
+                                </td>
+                                <td>2026ko urriaren 20a arte</td>
+                                <td>2027ko otsailaren 2a arte</td>
+                                <td>2027ko ekainaren 8a arte</td>
+                                <td>2027ko irailaren 2a arte</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered align-middle text-center mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th scope="col" class="text-start">EPAIMAHAIA</th>
+                                <th scope="col">LEHENENGO DEIALDIA</th>
+                                <th scope="col">BIGARREN DEIALDIA</th>
+                                <th scope="col">HIRUGARREN DEIALDIA</th>
+                                <th scope="col">LAUGARREN DEIALDIA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start">
+                                    Epaimahaiko idazkariak kalifikazioak jakitera eman eta akta <a href="mailto:dif.gral@ehu.eus">dif.gral@ehu.eus</a> helbidera bidaliko du.
+                                </td>
+                                <td>2026ko azaroak 17</td>
+                                <td>2027ko martxoak 2</td>
+                                <td>2027ko uztailak 15</td>
+                                <td>2027ko irailaren 30</td>
+                            </tr>
+                            <tr>
+                                <td colspan="5" class="text-start">Kalifikazioen aurkako erreklamazioak: hiru laneguneko epea</td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Behin betiko kalifikazioak jakitera eman</td>
+                                <td>2026ko azaroak 20</td>
+                                <td>2027ko martxoak 5</td>
+                                <td>2027ko uztailak 23</td>
+                                <td>2027ko urriak 4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="first">Ingeniaritza informatikoko gradua, 3. Urtea - PKE, &copy; 2026</p>
+        <p>Hodei Salegi Aranguena · Enara Anitua Goitiandia · Jon Elortegi Mendizabal</p>
+
+        <div class="footer-info">
+            <span class="footer-info-label">Info gehiago:</span>
+            <a class="info-btn" href="https://www.ehu.eus/eu/web/informatika-fakultatea/ikas/ikasketak/gradu-amaierako-proiektua" target="_blank" rel="noopener">
+                EHU - Informatika Fakultateko GrAL
+            </a>
+        </div>
+
+        <div class="social" aria-label="EHUren sare sozialak">
+            <a class="social-btn" href="https://www.instagram.com/ehu.eus/" target="_blank" rel="noopener">Instagram</a>
+            <a class="social-btn" href="https://www.tiktok.com/@ehu.eus" target="_blank" rel="noopener">TikTok</a>
+            <a class="social-btn" href="https://x.com/upvehu" target="_blank" rel="noopener">X</a>
+            <a class="social-btn" href="https://www.facebook.com/ehunibertsitatea/?locale=eu_ES" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-btn" href="https://es.linkedin.com/school/gie-ehu/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="social-btn" href="https://www.youtube.com/@ehunibertsitatea" target="_blank" rel="noopener">YouTube</a>
+        </div>
+    </footer>
+</body>
+</html>
