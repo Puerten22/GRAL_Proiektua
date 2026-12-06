@@ -161,7 +161,7 @@ var studentsData = [
         name: 'Ander',
         initials: 'AN',
         isMe: false,
-        enrollmentType: 'Ohiko matrikula',
+        enrollmentType: 'Ohiko deialdia',
         academicYear: '2026/2027',
         credits: 192 /* 6 * 32 */
     },
@@ -170,7 +170,7 @@ var studentsData = [
         name: 'Ane',
         initials: 'AE',
         isMe: false,
-        enrollmentType: 'Ohiko matrikula',
+        enrollmentType: 'Ohiko deialdia',
         academicYear: '2026/2027',
         credits: 162 /* 6 * 27 */
     },
@@ -188,7 +188,7 @@ var studentsData = [
         name: 'Irati',
         initials: 'IR',
         isMe: false,
-        enrollmentType: 'Matrikulatu gabea',
+        enrollmentType: 'Ezohiko deialdia',
         academicYear: '2025/2026',
         credits: 150 /* 6 * 25 */
     }
