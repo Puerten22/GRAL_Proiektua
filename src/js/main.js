@@ -188,7 +188,7 @@ var studentsData = [
         name: 'Irati',
         initials: 'IR',
         isMe: false,
-        enrollmentType: 'Ohiko matrikula',
+        enrollmentType: 'Matrikulatu gabea',
         academicYear: '2025/2026',
         credits: 150 /* 6 * 25 */
     }

@@ -1069,8 +1069,7 @@ footer .social {
     align-items: center;
     gap: 2rem;
 }
-.hero-img { width: 100%; height: auto; animation: float 5s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px); } }
+.hero-img { width: 100%; height: auto; }
 
 .page-banner {
     display: block;
@@ -1101,9 +1100,6 @@ footer .social {
 }
 @media (max-width: 600px) {
     .hero-with-image { padding: 2rem 1.4rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .hero-img { animation: none; }
 }
 
 /* Irakaslearen/langilearen txartela (GrAL gunea) */
