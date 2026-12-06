@@ -113,7 +113,7 @@ function isAuthenticated() {
 function openGralGunea(event) {
     if (event) event.preventDefault();
     if (isAuthenticated()) {
-        if (getCurrentPage() === 'gralgunea') selectStudent('maddi');
+        if (getCurrentPage() === 'gralgunea') selectStudent(studentsData[0].id);
         showPage('gralgunea');
     } else {
         var loginFeedback = document.getElementById('loginFeedback');
@@ -147,18 +147,15 @@ function logoutGralGunea() {
 /* ---------- GrAL gunea: Ikasleen datuak (y = 168 kreditu minimo) ---------- */
 var MIN_CREDITS_FOR_GRAL = 168;
 
+/* Saioa hasi duen irakaslea/langilea (ez du kreditu edo matrikularik) */
+var staffData = {
+    name: 'Maddi Etxebarria',
+    initials: 'ME',
+    nan: '72849105K',
+    ldap: '941827'
+};
+
 var studentsData = [
-    {
-        id: 'maddi',
-        name: 'Maddi',
-        initials: 'MA',
-        isMe: true,
-        nan: '72849105K',
-        ldap: '941827',
-        enrollmentType: 'Ohiko matrikula',
-        academicYear: '2026/2027',
-        credits: MIN_CREDITS_FOR_GRAL + 6 /* 174 kreditu: 6-ren multiploa eta < 228 */
-    },
     {
         id: 'ander',
         name: 'Ander',
@@ -182,7 +179,7 @@ var studentsData = [
         name: 'Unai',
         initials: 'UN',
         isMe: false,
-        enrollmentType: 'Deialdi extraordinarioa',
+        enrollmentType: 'Ezohiko deialdia',
         academicYear: '2026/2027',
         credits: 210 /* 6 * 35 */
     },
@@ -197,7 +194,7 @@ var studentsData = [
     }
 ];
 
-var selectedStudentId = 'maddi';
+var selectedStudentId = studentsData[0].id;
 
 function renderStudentSidebar() {
     var listEl = document.getElementById('studentSidebarList');
@@ -205,10 +202,8 @@ function renderStudentSidebar() {
 
     listEl.innerHTML = studentsData.map(function (student) {
         var activeClass = student.id === selectedStudentId ? ' active' : '';
-        var meTag = student.isMe ? '<span class="me-badge">ni</span>' : '';
         return '<button type="button" class="student-select-btn' + activeClass + '" onclick="selectStudent(\'' + student.id + '\')">' +
             '<span>' + student.name + '</span>' +
-            meTag +
         '</button>';
     }).join('');
 }
@@ -221,16 +216,6 @@ function renderStudentDetail() {
     var hasMinimum = student.credits >= MIN_CREDITS_FOR_GRAL;
     var pct = Math.min(100, Math.round((student.credits / MIN_CREDITS_FOR_GRAL) * 100));
 
-    var meTag = student.isMe ? '<span class="me-badge">ni</span>' : '';
-    var privateIdsHtml = '';
-    if (student.isMe) {
-        privateIdsHtml =
-            '<div class="student-ids">' +
-                '<span class="id-pill">NAN: ' + student.nan + '</span>' +
-                '<span class="id-pill">LDAP: ' + student.ldap + '</span>' +
-            '</div>';
-    }
-
     panelEl.innerHTML =
         '<div class="student-top-row">' +
             '<div class="student-identity">' +
@@ -238,9 +223,7 @@ function renderStudentDetail() {
                 '<div>' +
                     '<div class="student-name-line">' +
                         '<h2>' + student.name + '</h2>' +
-                        meTag +
                     '</div>' +
-                    privateIdsHtml +
                 '</div>' +
             '</div>' +
         '</div>' +
@@ -269,6 +252,22 @@ function renderStudentDetail() {
             '<div class="credits-scale">' +
                 '<span>0 kreditu</span>' +
                 '<span>Gutxienekoa: ' + MIN_CREDITS_FOR_GRAL + ' kreditu</span>' +
+            '</div>' +
+        '</div>';
+}
+
+function renderStaffPanel() {
+    var el = document.getElementById('staffPanel');
+    if (!el) return;
+    el.innerHTML =
+        '<div class="student-identity">' +
+            '<div class="student-avatar">' + staffData.initials + '</div>' +
+            '<div>' +
+                '<div class="student-name-line"><h2>' + staffData.name + '</h2><span class="me-badge">ni</span></div>' +
+                '<div class="student-ids">' +
+                    '<span class="id-pill">NAN: ' + staffData.nan + '</span>' +
+                    '<span class="id-pill">LDAP: ' + staffData.ldap + '</span>' +
+                '</div>' +
             '</div>' +
         '</div>';
 }
@@ -343,6 +342,36 @@ function toggleTheme() {
     try { localStorage.setItem('gral-theme', next); } catch (e) {}
 }
 
+/* ---------- Autoebaluazio formularioaren altuera ---------- */
+/* Altuerak pixeletan, formularioaren atal bakoitzeko. Egokitu zenbakiak behar izanez gero. */
+var FORM_HEIGHTS = [
+    { desktop: 650,  mobile: 800 },   /* 1. atala (laburra) */
+    { desktop: 1250, mobile: 1750 },  /* 2. atala (luzea) */
+    { desktop: 450,  mobile: 550 }    /* bidalitakoan agertzen den mezua */
+];
+
+var formStep = -1;
+
+function resizeForm() {
+    var frame = document.getElementById('autoevalFrame');
+    if (!frame || formStep < 0) return;
+    /* Zerrendan baino karga gehiago badaude, altuera luzea erabili */
+    var size = FORM_HEIGHTS[formStep] || FORM_HEIGHTS[1];
+    var isMobile = window.matchMedia('(max-width: 600px)').matches;
+    frame.style.height = (isMobile ? size.mobile : size.desktop) + 'px';
+}
+
+/* Google Forms-ek atala aldatzen duen bakoitzean iframea berriro kargatzen da */
+function onFormLoad() {
+    formStep++;
+    resizeForm();
+    if (formStep > 0) {
+        document.getElementById('formContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+window.addEventListener('resize', resizeForm);
+
 /* ---------- Hasierako egoera aplikatu ---------- */
 function applySavedState() {
     setFontScale(getSavedFontScale());
@@ -360,7 +389,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     applySavedState();
-    selectStudent('maddi');
+    renderStaffPanel();
+    selectStudent(studentsData[0].id);
 });
 
 /* Nabigatzailearen "atzera / aurrera" botoiak erabiltzean egoera eguneratu */

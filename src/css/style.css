@@ -859,28 +859,41 @@ p { margin: 0.7rem 0; }
     border-radius: 8px;
     margin-top: 1rem;
 }
+/* Autoebaluazio formularioa */
+.form-wrapper {
+    max-width: 800px;
+    margin: 1.25rem auto;
+}
+.form-intro { text-align: center; color: var(--muted); }
+.form-container {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 100px;
+}
+.form-frame {
+    display: block;
+    width: 100%;
+    height: 650px; /* lehen atalaren altuera; gero main.js-k aldatzen du */
+    border: 0;
+    background: #ffffff;
+    transition: height 0.3s ease;
+}
+@media (max-width: 600px) {
+    .form-frame { height: 800px; }
+}
 .form-fallback {
     margin-top: 0.8rem;
     padding: 0.8rem 1rem;
     background: var(--primary-light);
     border-radius: 8px;
+    text-align: center;
+    font-size: 0.92rem;
 }
 .form-fallback a { font-weight: 700; }
-.form-frame {
-    display: block;
-    width: 100%;
-    height: 1250px;
-    min-height: 1250px;
-    border: 0;
-    border-radius: 8px;
-    background: #ffffff;
-}
-@media (max-width: 600px) {
-    .form-frame {
-        height: 1750px;
-        min-height: 1750px;
-    }
-}
 
 /* Memoriak */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.2rem; }
@@ -1092,3 +1105,6 @@ footer .social {
 @media (prefers-reduced-motion: reduce) {
     .hero-img { animation: none; }
 }
+
+/* Irakaslearen/langilearen txartela (GrAL gunea) */
+.staff-card { margin: 0 0 1.4rem; border-top: 5px solid var(--accent); }
